@@ -39,7 +39,7 @@ class LinkedQueue:
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
         # HOAN_THIEN
-        new_value = None(value)
+        new_value = Node(value)
         if self.is_empty():
             self.head = new_value
             self.tail = new_value
@@ -70,11 +70,35 @@ class LinkedQueue:
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
-        return self._size()
+        return self._size
 
-    def roi_hang(self, value):
-        """PHA 2 (Mục 4.6). Thú cưng có mã thú cưng value rời hàng: bỏ node đầu tiên có giá trị value.
-        Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
         
+    def roi_hang(self, value):
+        """Bỏ node đầu tiên có giá trị value."""
+        truoc = None
+        hien_tai = self.head
+
+        while hien_tai is not None:
+            if hien_tai.value == value:
+
+                # Xóa node đầu hàng
+                if truoc is None:
+                    self.head = hien_tai.next
+                else:
+                    # Xóa node giữa hoặc cuối
+                    truoc.next = hien_tai.next
+
+                # Nếu xóa node cuối thì cập nhật tail
+                if hien_tai == self.tail:
+                    self.tail = truoc
+
+                # Cập nhật số lượng
+                self._size -= 1
+
+                return True
+
+            truoc = hien_tai
+            hien_tai = hien_tai.next
+
+        return False
+            
